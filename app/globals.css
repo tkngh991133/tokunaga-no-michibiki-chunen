@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-mincho: 'Shippori Mincho', serif;
+  --font-gothic: 'Zen Kaku Gothic New', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1B1F2A;
+  color: #EDE8DD;
+  font-family: var(--font-gothic);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 地平線モチーフ：セクション間の細い金の罫線 */
+.horizon-rule {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(198, 161, 91, 0.6) 20%, rgba(198, 161, 91, 0.6) 80%, transparent 100%);
+  margin: 2.5rem 0;
+}
+
+.horizon-rule::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C6A15B;
+  transform: translateX(-50%);
+}
+
+.washi-card {
+  background: rgba(36, 42, 56, 0.6);
+  border: 1px solid rgba(198, 161, 91, 0.25);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fadeIn 0.6s ease-out both;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input[type="text"], select {
+  background: rgba(237, 232, 221, 0.05);
+  border: 1px solid rgba(198, 161, 91, 0.35);
+  color: #EDE8DD;
+}
+
+input[type="text"]:focus, select:focus {
+  outline: none;
+  border-color: #C6A15B;
+}
+
+::selection {
+  background: rgba(198, 161, 91, 0.35);
+}
